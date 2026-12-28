@@ -1,0 +1,19 @@
+{
+  "name": "cms-erp-website",
+  "version": "1.0.0",
+  "description": "Marketing website for Campus ERP by Ayush Technologies",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "dev": "node scripts/generate.mjs && vite",
+    "build": "node scripts/generate.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.2.8"
+  }
+}
