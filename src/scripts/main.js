@@ -268,4 +268,30 @@ initMobileDrawer();
 initTabs("[data-journey]", "[data-journey-tab]", "[data-journey-panel]");
 initTabs("[data-roles]", "[data-role-tab]", "[data-role-panel]");
 initModuleFilter();
+initEcosystemFilter();
 initForms();
+
+/**
+ * Additive category filter for the Complete ERP Ecosystem showcase.
+ */
+function initEcosystemFilter() {
+  const roots = document.querySelectorAll("[data-ecosystem]");
+  if (!roots.length) return;
+
+  roots.forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll("[data-eco-tab]"));
+    const blocks = Array.from(root.querySelectorAll("[data-eco-block]"));
+    if (!buttons.length || !blocks.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-eco-tab");
+        buttons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        blocks.forEach((block) => {
+          const id = block.getAttribute("data-eco-block");
+          block.hidden = target !== "all" && id !== target;
+        });
+      });
+    });
+  });
+}
