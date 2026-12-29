@@ -7,7 +7,7 @@ export const site = {
   company: "Ayush Technologies",
   productName: "Campus ERP",
   tagline: "From reporting day to placement, one record for every student.",
-  domain: "https://campuserp.ayushtechnologies.in",
+  domain: "https://campuslive.ayushtechnologies.in",
   basePath: "/",
   logoPath: "/brand/logo.png",
   ogImagePath: "/brand/og-image.png",
