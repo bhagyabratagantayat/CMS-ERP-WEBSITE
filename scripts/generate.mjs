@@ -38,8 +38,8 @@ function writeRoute(route, html) {
 const staticRoutes = [
   {
     route: "/",
-    title: "College ERP & Student Management System",
-    description: `${site.productName} by ${site.company}: college ERP software connecting reporting day, student records, documents, ID cards, and reports.`,
+    title: "College ERP & Digital Campus Management System",
+    description: `${site.productName} by ${site.company}: college ERP software, university management software, student management ERP, academic management software, and fee management software connecting every department.`,
     activeNav: "",
     body: renderHomePage
   },

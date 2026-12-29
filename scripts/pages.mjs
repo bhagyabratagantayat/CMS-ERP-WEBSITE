@@ -2,6 +2,7 @@ import { site } from "../src/data/site.js";
 import { moduleGroups, modules, journeyStages, roles } from "../src/data/modules.js";
 import { relUrl, escapeHtml } from "./layout.mjs";
 import { renderSampleScreen } from "./screens.mjs";
+import { renderHomeExpansionSections, renderCompleteModuleDirectory } from "./ecosystemSections.mjs";
 
 function statusBadge(status) {
   if (status === "live") return '<span class="badge badge-live">Live</span>';
@@ -412,6 +413,8 @@ export function renderHomePage() {
       </div>
     </section>
 
+    ${renderHomeExpansionSections(route)}
+
     <!-- 11. Final CTA -->
     ${ctaBanner(route)}
   `;
@@ -562,6 +565,8 @@ export function renderModulesIndexPage() {
         </div>
       </div>
     </section>
+
+    ${renderCompleteModuleDirectory(route, "complete-ecosystem")}
 
     ${ctaBanner(route)}
   `;
