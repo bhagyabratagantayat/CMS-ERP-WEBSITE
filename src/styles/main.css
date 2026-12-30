@@ -1574,14 +1574,23 @@ p {
 .hero-navy .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.5rem;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
   background: var(--glass-bg-strong);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--brand-blue);
+  color: var(--ink);
   border: 1px solid var(--glass-border);
   outline: 1px solid var(--glass-ring);
   box-shadow: var(--shadow-sm);
+}
+
+.hero-navy .eyebrow::before {
+  display: none;
 }
 
 .eyebrow-dot {
