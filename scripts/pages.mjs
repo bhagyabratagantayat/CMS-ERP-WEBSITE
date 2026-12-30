@@ -235,34 +235,13 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 3. ERP Dashboard Visual (CampusLive Digital Campus & CMS Finance Previews) -->
-    <section class="section" id="dashboard-preview" data-erp-preview>
+    <!-- 2. 50-Second Motion Graphics Overview Video -->
+    <section class="section sec-tint-sky" id="product-video">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Unified Platform Preview</span>
-          <h2>One campus operating system across academics and finance</h2>
-          <p>Explore CampusLive Digital Campus workflows alongside CMS Finance reporting (sample data, zero client branding).</p>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="ERP dashboard views">
-          <button type="button" class="filter-btn" role="tab" aria-selected="true" tabindex="0" data-preview-tab>CampusLive — Student Directory</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Reporting &amp; Intake</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Documents &amp; ID Cards</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>CMS Finance — Reports</button>
-        </div>
-        <div data-preview-panel>${renderSampleScreen("student-records")}</div>
-        <div data-preview-panel hidden>${renderSampleScreen("reporting")}</div>
-        <div data-preview-panel hidden>${renderSampleScreen("id-cards")}</div>
-        <div data-preview-panel hidden>${renderSampleScreen("reports")}</div>
-      </div>
-    </section>
-
-    <!-- 3.5 CampusLive 50-Second Motion Graphics Overview Video -->
-    <section class="section" id="product-video">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">50-Second Product Walkthrough</span>
-          <h2>Watch how CampusLive unifies your entire campus</h2>
-          <p>See Anti-Proxy QR Attendance, 360° Hostel &amp; Gate Security, Exam Cell Automation, and Omnichannel Alerts in under a minute.</p>
+          <span class="eyebrow">50-Second Walkthrough</span>
+          <h2>Watch CampusLive in under a minute</h2>
+          <p>Anti-Proxy QR Attendance, 360° Hostels, Exam Cell &amp; Omnichannel Alerts.</p>
         </div>
         <div class="video-showcase-card">
           <video controls preload="metadata" playsinline poster="${relUrl(route, "/images/campuslive-hero.jpg")}">
@@ -273,89 +252,69 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 4. Why Us Section (CampusLive USP & Differentiators) -->
-    <section class="section section-wash" id="why-us">
+    <!-- 3. Why Us Section (CampusLive USP) -->
+    <section class="section sec-tint-indigo" id="why-us">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Why Choose CampusLive</span>
-          <h2>Built for real Indian campuses — not generic templates</h2>
-          <p>
-            CampusLive replaces 6+ disconnected tools with one synchronized operating system built for high-concurrency campus Wi-Fi, residential hostels, and multi-department governance.
-          </p>
+          <h2>Built for real Indian campuses</h2>
+          <p>One operating system replacing 6+ disconnected tools across Web, PWA, and Android.</p>
         </div>
         <div class="grid-3">
           <article class="card card-interactive">
-            <h3>True All-in-One Operating System</h3>
-            <p>
-              Unifies Academics, Live Attendance, Hostels, Exam Cell, Library, Mess, Gate Security, and Fee Ledgers on one student record.
-            </p>
+            <h3>True All-in-One OS</h3>
+            <p>Academics, Attendance, Hostels, Exams, Library, Mess, Security &amp; Fee Ledgers in one database.</p>
           </article>
           <article class="card card-interactive">
-            <h3>Anti-Proxy QR + GPS Attendance</h3>
-            <p>
-              Dynamic rotating QR codes, GPS geofencing, and live selfie verification mark 100+ students in seconds with zero proxy attendance.
-            </p>
+            <h3>Anti-Proxy QR + GPS</h3>
+            <p>Rotating QR, GPS geofencing, and live selfie check mark 100+ students in seconds.</p>
           </article>
           <article class="card card-interactive">
-            <h3>360° Hostel &amp; Curfew Automation</h3>
-            <p>
-              Room/bed inventory, roommate matching, parent-approved QR gate passes, curfew overstay radar, and Women's Safety silent panic.
-            </p>
+            <h3>360° Hostel &amp; Curfew Radar</h3>
+            <p>Bed inventory, parent-approved QR gate passes, curfew alerts &amp; Women's Safety SOS.</p>
           </article>
           <article class="card card-interactive">
             <h3>SLA Helpdesk &amp; QR Assets</h3>
-            <p>
-              QR-tagged lab &amp; hostel assets, technician PIN repair logs, spare parts inventory, and automated multi-level SLA escalations.
-            </p>
+            <p>QR-tagged assets, technician PIN repair logs, and automated SLA escalations.</p>
           </article>
           <article class="card card-interactive">
-            <h3>Omnichannel Reach (Zero Missed Alerts)</h3>
-            <p>
-              Targeted notices with read receipts, SMS, WhatsApp, Email, Web/Android Push, Digital Signage TV, and 7:00 AM Morning Digests.
-            </p>
+            <h3>Omnichannel Reach</h3>
+            <p>Targeted notices, SMS, WhatsApp, Email, Web/Android Push, TV Signage &amp; 7 AM Digest.</p>
           </article>
           <article class="card card-interactive">
             <h3>PWA, Android &amp; Multilingual</h3>
-            <p>
-              Installable PWA with offline fallback, Capacitor Android apps, Campus-NAT-aware speed, and English, Hindi, and Odia support.
-            </p>
+            <p>Offline-ready PWA, Capacitor Android apps, and English, Hindi, and Odia support.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. 29-Module Explorer -->
-    ${renderCompleteModuleDirectory(route, "ecosystem-showcase")}
+    <!-- 4. 29-Module Explorer (Compact Category Tabs) -->
+    ${renderCompleteModuleDirectory(route, "ecosystem-showcase", true)}
 
-    <!-- 7. Department-Wise Solutions (Role Switcher) -->
-    <section class="section">
-      <div class="container" data-roles>
-        <div class="section-head">
-          <span class="eyebrow">Built for Every Desk</span>
-          <h2>Each role sees the tools and records they need</h2>
-          <p>
-            Switch roles to see how ${escapeHtml(site.productName)} supports leadership, administration, accounts, and campus teams.
-          </p>
-        </div>
-        <div class="role-tabs" role="tablist" aria-label="Campus roles">
-          ${roleTabsHtml}
-        </div>
-        ${rolePanelsHtml}
-      </div>
-    </section>
+    <!-- 5. Two Connected Portals -->
+    ${renderTwoPortalShowcase(route)}
 
-    <!-- 8. Student Lifecycle Management (Signature Student Journey Line) -->
-    <section class="section section-wash" id="journey">
+    <!-- 6. Live Platform Preview & Student Lifecycle -->
+    <section class="section sec-tint-sky" id="dashboard-preview" data-erp-preview>
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Student Lifecycle Management</span>
-          <h2>One connected record from reporting day to placement</h2>
-          <p>
-            Select any stage to see which modules run it today and which stages are on our roadmap.
-          </p>
+          <span class="eyebrow">Platform Preview</span>
+          <h2>Sample screens across academics and finance</h2>
+          <p>Switch views below (illustrative sample data).</p>
         </div>
+        <div class="filter-bar" role="tablist" aria-label="ERP dashboard views">
+          <button type="button" class="filter-btn" role="tab" aria-selected="true" tabindex="0" data-preview-tab>Student Directory</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Reporting &amp; Intake</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Documents &amp; ID</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>CMS Finance</button>
+        </div>
+        <div data-preview-panel>${renderSampleScreen("student-records")}</div>
+        <div data-preview-panel hidden>${renderSampleScreen("reporting")}</div>
+        <div data-preview-panel hidden>${renderSampleScreen("id-cards")}</div>
+        <div data-preview-panel hidden>${renderSampleScreen("reports")}</div>
 
-        <div class="journey-shell" data-journey>
+        <div class="journey-shell" data-journey style="margin-top: 2rem;">
           <div class="journey-track" role="tablist" aria-label="Student journey stages">
             ${journeyTabsHtml}
           </div>
@@ -364,128 +323,66 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 9. ERP Demonstrations (Two Connected Portals) -->
-    ${renderTwoPortalShowcase(route)}
-
-    <!-- 10. Security & Access Control -->
-    <section class="section" id="security-overview">
-      <div class="container">
+    <!-- 7. Role Switcher -->
+    <section class="section sec-tint-indigo">
+      <div class="container" data-roles>
         <div class="section-head">
-          <span class="eyebrow">Enterprise Governance</span>
-          <h2>Role-based access control &amp; institutional data ownership</h2>
-          <p>Designed so every department only accesses authorized records, with full accountability.</p>
+          <span class="eyebrow">Built for Every Role</span>
+          <h2>Dedicated workspaces for every campus desk</h2>
         </div>
-        <div class="grid-4">
-          <article class="card">
-            <h3>15+ Role Scoped RBAC</h3>
-            <p>Server-side page security firewall and scoped access (All, Department, or Hostel) with time-bound special grants.</p>
-          </article>
-          <article class="card">
-            <h3>Campus-NAT Performance</h3>
-            <p>Hybrid Redis/in-memory LRU cache and Campus-NAT-aware rate limiting built for peak Wi-Fi attendance concurrency.</p>
-          </article>
-          <article class="card">
-            <h3>Immutable Audit Logs</h3>
-            <p>Admin mutations, exam actions, and document signatures are logged with timestamps and verified user IDs.</p>
-          </article>
-          <article class="card">
-            <h3>Data Ownership</h3>
-            <p>Node.js/MySQL or PHP Cloud Gateway deployment options with 1-click Excel/PDF exports owned by your institution.</p>
-          </article>
+        <div class="role-tabs" role="tablist" aria-label="Campus roles">
+          ${roleTabsHtml}
         </div>
+        ${rolePanelsHtml}
       </div>
     </section>
 
-    <!-- 11. Implementation Process -->
-    <section class="section section-wash">
+    <!-- 8. Pricing, Security & Rollout -->
+    <section class="section sec-tint-emerald" id="pricing-overview">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Structured Onboarding</span>
-          <h2>Eight-step campus rollout</h2>
-          <p>
-            We help your staff clean existing spreadsheets, configure templates, and run a pilot before full go-live.
-          </p>
-        </div>
-        <div class="grid-4">
-          ${implSteps
-            .map(
-              ([t, d]) => `
-            <div class="card">
-              <h3>${escapeHtml(t)}</h3>
-              <p>${escapeHtml(d)}</p>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. Pricing -->
-    <section class="section" id="pricing-overview">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Institutional Pricing</span>
-          <h2>Tailored quotes shaped by your campus size and rollout scope</h2>
-          <p>No hidden per-export fees. Contact Ayush Technologies for an institutional proposal.</p>
+          <span class="eyebrow">Pricing &amp; Governance</span>
+          <h2>Flexible institutional plans with enterprise security</h2>
+          <p>Tailored quotes by student count and campus scope—backed by 15+ role RBAC and 8-step onboarding.</p>
         </div>
         <div class="grid-3">
           <article class="card">
             <span class="badge badge-rollout">Starting Tier</span>
             <h3>Core Rollout</h3>
-            <p>Ideal for colleges starting with Reporting &amp; Admission, 360° Student Directory, Documents, ID Cards, and Anti-Ragging.</p>
+            <p>Reporting &amp; Admission, 360° Student Directory, Documents, QR ID Cards, and Anti-Ragging.</p>
             <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
           </article>
           <article class="card pricing-featured">
-            <span class="badge badge-config">Most Comprehensive</span>
+            <span class="badge badge-config">Most Popular</span>
             <h3>Full Campus Suite</h3>
-            <p>Connects Digital Campus operations, HOD/Director workflows, Exam Cell, Student Self-Service, and CMS Finance.</p>
+            <p>Digital Campus operations, QR Attendance, Exam Cell, Hostels, Gate Security &amp; CMS Finance.</p>
             <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
           </article>
           <article class="card">
             <span class="badge badge-planned">Enterprise</span>
             <h3>Multi-Campus Group</h3>
-            <p>Centralized governance, shared master controls, and unit-level reporting across multiple colleges or schools.</p>
+            <p>Centralized governance, shared master controls, and unit-level reporting across campuses.</p>
             <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- 13. Institutional Readiness & Pilot Standards -->
-    <section class="section section-wash">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Institutional Trust</span>
-          <h2>Built for real Indian college and university workflows</h2>
-          <p>Verified institutional testimonials will be published here as partner colleges complete formal sign-off.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <h3>Pilot-First Rollout</h3>
-            <p>Every deployment begins with a branch-level data audit and live pilot before campus-wide launch.</p>
-          </article>
-          <article class="card">
-            <h3>Zero Fake Metrics</h3>
-            <p>We clearly distinguish active rollout modules, configurable workflows, and proposed roadmap items.</p>
-          </article>
-          <article class="card">
-            <h3>Direct Engineering Support</h3>
-            <p>Backed directly by Ayush Technologies in Bhubaneswar for onboarding, training, and session updates.</p>
-          </article>
+        <div style="margin-top: 1.35rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a class="btn btn-secondary" href="${relUrl(route, "/security/")}">Security &amp; RBAC</a>
+          <a class="btn btn-secondary" href="${relUrl(route, "/implementation/")}">8-Step Rollout</a>
+          <a class="btn btn-secondary" href="${relUrl(route, "/pricing/")}">Pricing Factors</a>
         </div>
       </div>
     </section>
 
-    <!-- 14. FAQ -->
-    <section class="section">
+    <!-- 9. Top FAQs -->
+    <section class="section sec-tint-sky">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Common Questions</span>
-          <h2>Answers for principals, registrars, and IT heads</h2>
+          <h2>Quick answers for campus leaders</h2>
         </div>
         <div class="faq-list">
           ${faqs
+            .slice(0, 4)
             .map(
               ([q, a]) => `
             <details class="faq-item">
@@ -496,7 +393,7 @@ export function renderHomePage() {
             )
             .join("")}
         </div>
-        <div style="margin-top: 1.5rem;">
+        <div style="margin-top: 1.25rem;">
           <a class="link-arrow" href="${relUrl(route, "/faq/")}">Read all FAQs</a>
         </div>
       </div>

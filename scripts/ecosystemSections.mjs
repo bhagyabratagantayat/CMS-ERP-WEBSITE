@@ -20,19 +20,20 @@ function browserMockup({ title, badge, body, caption = "Illustrative preview —
   `;
 }
 
-export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosystem") {
+export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosystem", compactHome = false) {
+  const defaultTab = compactHome ? "directory-academic" : "all";
   const tabsHtml = [
-    `<button type="button" class="filter-btn" data-eco-tab="all" aria-pressed="true">All Categories (29)</button>`,
+    ...(compactHome ? [] : [`<button type="button" class="filter-btn" data-eco-tab="all" aria-pressed="true">All Categories (29)</button>`]),
     ...ecosystemCategories.map(
       (cat) =>
-        `<button type="button" class="filter-btn" data-eco-tab="${cat.id}" aria-pressed="false">${cat.code}. ${escapeHtml(cat.name)} (${cat.modules.length})</button>`
+        `<button type="button" class="filter-btn" data-eco-tab="${cat.id}" aria-pressed="${cat.id === defaultTab ? "true" : "false"}">${cat.code}. ${escapeHtml(cat.name)} (${cat.modules.length})</button>`
     )
   ].join("");
 
   const categoriesHtml = ecosystemCategories
     .map(
       (cat) => `
-      <div class="eco-category-block" data-eco-block="${cat.id}">
+      <div class="eco-category-block" data-eco-block="${cat.id}"${compactHome && cat.id !== defaultTab ? " hidden" : ""}>
         <div class="eco-category-head">
           <div>
             <span class="badge badge-rollout">Category ${escapeHtml(cat.code)}</span>
@@ -64,14 +65,12 @@ export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosy
     .join("");
 
   return `
-    <section class="section section-wash" id="${sectionId}" data-ecosystem>
+    <section class="section sec-tint-cyan" id="${sectionId}" data-ecosystem>
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Complete Product Showcase</span>
-          <h2>Explore Our Complete ERP Ecosystem</h2>
-          <p>
-            Every module is organized by campus function—from Master Control Console and 360° Student Directory to multi-department approval workflows, accounts, and Student Self-Service.
-          </p>
+          <span class="eyebrow">29-Module Explorer</span>
+          <h2>Explore CampusLive by Department</h2>
+          <p>Switch categories below or view all 29 modules on the dedicated Modules page.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter ERP ecosystem categories" data-eco-tabs>
@@ -82,9 +81,9 @@ export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosy
           ${categoriesHtml}
         </div>
 
-        <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
-          <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Schedule a Walkthrough</a>
-          <a class="btn btn-secondary" href="${relUrl(route, "/modules/")}">Explore All Modules</a>
+        <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
+          <a class="btn btn-primary" href="${relUrl(route, "/modules/")}">View All 29 Modules &rarr;</a>
+          <a class="btn btn-secondary" href="${relUrl(route, "/demo/")}">Book a Demo</a>
         </div>
       </div>
     </section>
@@ -487,49 +486,45 @@ export function renderAiCampusIntelligenceSection(route) {
 
 export function renderTwoPortalShowcase(route) {
   return `
-    <section class="section section-wash" id="portals">
+    <section class="section sec-tint-violet" id="portals">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">One Integrated Ecosystem · Two Connected Portals</span>
-          <h2>Digital Campus &amp; CMS Finance working on one student record</h2>
-          <p>
-            CampusLive unites academic operations and institutional finance into one connected platform—so admissions, registrar workflows, fee clearance, and student self-service stay synchronized.
-          </p>
+          <span class="eyebrow">One Ecosystem · Two Portals</span>
+          <h2>Digital Campus &amp; CMS Finance working together</h2>
+          <p>Academic operations and institutional finance unified on one verified student record.</p>
         </div>
 
         <div class="grid-2" style="gap: 1.5rem;">
           <article class="portal-card">
             <div class="card-top">
               <span class="badge badge-rollout">Portal 1</span>
-              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Academic &amp; Student Operations</span>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Academic &amp; Campus Ops</span>
             </div>
             <h3>Digital Campus</h3>
-            <p>
-              Powers student onboarding, anti-proxy QR + GPS + selfie attendance, exam seating &amp; invigilation, 360° hostel &amp; curfew radar, SLA helpdesk, library, and omnichannel alerts.
-            </p>
-            <ul class="check-list">
-              <li>Dynamic Rotating QR + GPS + Selfie Attendance &amp; &lt;75% Defaulter Radar</li>
-              <li>Automated Exam Seating, Invigilator Duty &amp; PDF Hall Tickets</li>
-              <li>360° Hostel Tours, Parent-Approved Gate Passes &amp; Parcel Desk</li>
-              <li>PWA, Capacitor Android Apps &amp; English / Hindi / Odia Support</li>
-            </ul>
-            <a class="link-arrow" href="${relUrl(route, "/modules/")}">Explore Digital Campus modules</a>
+            <p>Admissions, QR + GPS attendance, exam seating, 360° hostels, gate passes, library &amp; omnichannel alerts.</p>
+            <img
+              src="${relUrl(route, "/images/campuslive-hero.jpg")}"
+              alt="CampusLive Digital Campus operations overview"
+              width="1600"
+              height="812"
+              class="screen-shot-img"
+              loading="lazy"
+            />
+            <a class="link-arrow" href="${relUrl(route, "/modules/")}">Explore Digital Campus</a>
           </article>
 
           <article class="portal-card">
             <div class="card-top">
               <span class="badge badge-config">Portal 2</span>
-              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Institutional Finance &amp; Accounts</span>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Finance &amp; Accounts</span>
             </div>
             <h3>CMS Finance</h3>
-            <p>
-              Gives finance heads and accounts counters complete visibility over category-wise fee structures, student fee ledgers, waivers, numbered digital receipts, and defaulter tracking.
-            </p>
+            <p>Category-wise fee structures, student ledgers, waivers, numbered digital receipts &amp; defaulter reports.</p>
             <ul class="check-list">
               <li>Accounts Dashboard with collection &amp; ledger summaries</li>
               <li>Searchable Fee Receipts Register &amp; waiver tracking</li>
-              <li>Accounts Fee Clearance linked to Exam &amp; Registration workflows</li>
-              <li>Custom online payment gateway (Razorpay/UPI) on institutional request</li>
+              <li>Fee Clearance linked to Exam &amp; Registration workflows</li>
+              <li>Custom online payment gateway (Razorpay/UPI) on request</li>
             </ul>
             <a class="link-arrow" href="${relUrl(route, "/contact/")}">Schedule a Finance walkthrough</a>
           </article>
