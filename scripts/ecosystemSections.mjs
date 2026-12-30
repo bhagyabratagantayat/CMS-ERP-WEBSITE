@@ -507,14 +507,6 @@ export function renderTwoPortalShowcase(route) {
             <p>
               Powers student onboarding, 360° profiles, attendance, results, HOD &amp; Director approval queues, certificate services, and Student Self-Service.
             </p>
-            <img
-              src="${relUrl(route, "/screens/digital-campus-documents.png")}"
-              alt="Digital Campus Documents and Certificates Portal"
-              width="1440"
-              height="900"
-              class="screen-shot-img"
-              loading="lazy"
-            />
             <ul class="check-list">
               <li>Student Dashboard, Profile &amp; Address Management</li>
               <li>Subject &amp; Backlog Registration with HOD Review</li>
