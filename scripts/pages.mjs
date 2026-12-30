@@ -211,6 +211,7 @@ export function renderHomePage() {
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us &rarr;</a>
+            <a class="btn btn-secondary" href="#book-a-demo">Book a Demo</a>
             <a class="btn btn-secondary" href="#ecosystem-showcase">Explore 29 Modules</a>
           </div>
           <div class="hero-meta">
@@ -462,8 +463,99 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 15. Walkthrough / Contact Booking CTA -->
-    ${ctaBanner(route, "Ready to see CampusLive for your institution?")}
+    <!-- 15. Book a Demo Section (with Contact Us option preserved) -->
+    <section class="section section-wash" id="book-a-demo">
+      <div class="container hero-grid" style="align-items: start; gap: 2rem;">
+        <div style="display: grid; gap: 1rem;">
+          <span class="eyebrow">Book a Live Demo</span>
+          <h2>See CampusLive in action for your campus</h2>
+          <p class="prose-measure">
+            Schedule a 20-minute personalized walkthrough with ${escapeHtml(site.company)} tailored to your college, university, or hostel operations.
+          </p>
+          <ul class="check-list">
+            <li>Student &amp; Parent Portal overview + live QR attendance check-in</li>
+            <li>Faculty &amp; HOD console, timetables, and &lt;75% defaulter radar</li>
+            <li>Warden &amp; Security command: 360° hostels, gate passes, and curfew radar</li>
+            <li>Exam Cell seating, invigilation, SLA helpdesk, and Director analytics</li>
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem;">
+            <a class="btn btn-secondary" href="${relUrl(route, "/contact/")}">Contact Us</a>
+            <a class="btn btn-secondary" href="${relUrl(route, "/demo/")}">Full Demo Form</a>
+          </div>
+          ${site.email || site.phone ? `<p style="font-size: 0.88rem; color: var(--ink-soft);">Direct desk: ${site.email ? `<a href="mailto:${escapeHtml(site.email)}" style="color: var(--brand-blue); font-weight: 600;">${escapeHtml(site.email)}</a>` : ""}${site.email && site.phone ? " · " : ""}${site.phone ? `<a href="tel:${escapeHtml(site.phone)}" style="color: var(--brand-blue); font-weight: 600;">${escapeHtml(site.phone)}</a>` : ""}</p>` : ""}
+        </div>
+
+        <form class="form-card form-grid" data-erp-form="demo" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="home-demo-website">Website</label>
+            <input id="home-demo-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <h3 style="margin-bottom: 0.25rem;">Book a Demo</h3>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="hd-name">Your name *</label>
+              <input id="hd-name" name="name" type="text" required autocomplete="name" />
+              <span class="field-error" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label for="hd-inst">Institution name *</label>
+              <input id="hd-inst" name="institution" type="text" required autocomplete="organization" />
+              <span class="field-error" data-error-for="institution"></span>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="hd-role">Your role</label>
+              <select id="hd-role" name="role">
+                <option value="">Select role</option>
+                <option>Principal / Director</option>
+                <option>Registrar</option>
+                <option>HOD / Faculty</option>
+                <option>Warden / Hostel Admin</option>
+                <option>Finance / Accounts</option>
+                <option>IT Head</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hd-count">Student count</label>
+              <select id="hd-count" name="studentCount">
+                <option value="">Select range</option>
+                <option>Under 500</option>
+                <option>500 – 1,500</option>
+                <option>1,500 – 5,000</option>
+                <option>5,000+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="hd-email">Work email *</label>
+              <input id="hd-email" name="email" type="email" required autocomplete="email" />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+            <div class="field">
+              <label for="hd-phone">Phone number *</label>
+              <input id="hd-phone" name="phone" type="tel" required autocomplete="tel" />
+              <span class="field-error" data-error-for="phone"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hd-msg">Modules or priorities</label>
+            <textarea id="hd-msg" name="message" style="min-height: 76px;" placeholder="e.g., Live QR Attendance, Hostel &amp; Gate Security, Exam Cell, or Full ERP."></textarea>
+          </div>
+          <div class="field">
+            <label class="check-option" style="background: var(--white);">
+              <input type="checkbox" name="consent" required />
+              <span>I agree to be contacted by ${escapeHtml(site.company)} to schedule this demo. *</span>
+            </label>
+            <span class="field-error" data-error-for="consent"></span>
+          </div>
+          <div data-form-status hidden aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary">Book a Demo &rarr;</button>
+        </form>
+      </div>
+    </section>
   `;
 }
 

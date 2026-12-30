@@ -96,6 +96,8 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
   if (site.phone) contactItems.push(`<li><a href="tel:${escapeHtml(site.phone)}">${escapeHtml(site.phone)}</a></li>`);
   if (site.whatsapp) contactItems.push(`<li><a href="${escapeHtml(site.whatsapp)}" rel="noopener noreferrer">WhatsApp</a></li>`);
   if (site.address) contactItems.push(`<li><span>${escapeHtml(site.address)}</span></li>`);
+  contactItems.push(`<li><a href="${relUrl(route, "/demo/")}">Book a Demo</a></li>`);
+  contactItems.push(`<li><a href="${relUrl(route, "/contact/")}">Contact Us</a></li>`);
 
   const contactCol = contactItems.length
     ? `<div class="footer-col">
@@ -195,10 +197,12 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
           <a href="${relUrl(route, "/roadmap/")}">Roadmap</a>
           <a href="${relUrl(route, "/faq/")}">FAQ</a>
           <a href="${relUrl(route, "/about/")}">About</a>
+          <a href="${relUrl(route, "/demo/")}">Book a Demo</a>
           <a href="${relUrl(route, "/contact/")}">Contact</a>
         </nav>
         <div style="margin-top: auto; display: grid; gap: 0.65rem;">
           ${loginBtn}
+          <a class="btn btn-secondary" href="${relUrl(route, "/demo/")}">Book a Demo</a>
           <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us</a>
         </div>
       </div>
