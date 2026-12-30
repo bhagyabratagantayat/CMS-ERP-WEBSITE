@@ -324,9 +324,32 @@ function initScrollReveal() {
   });
 }
 
+function initHeroTicker() {
+  const el = document.querySelector("[data-hero-ticker]");
+  if (!el) return;
+  const phrases = [
+    "Anti-Proxy QR + GPS Attendance",
+    "360° Hostel & Curfew Radar",
+    "Automated Exam Seating & Results",
+    "Parent-Approved QR Gate Passes",
+    "15+ Role-Based Campus Portals"
+  ];
+  let idx = 0;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => {
+    idx = (idx + 1) % phrases.length;
+    el.classList.add("is-fading");
+    setTimeout(() => {
+      el.textContent = phrases[idx];
+      el.classList.remove("is-fading");
+    }, 220);
+  }, 3000);
+}
+
 initMobileDrawer();
 initNavDropdown();
 initScrollReveal();
+initHeroTicker();
 initTabs("[data-journey]", "[data-journey-tab]", "[data-journey-panel]");
 initTabs("[data-roles]", "[data-role-tab]", "[data-role-panel]");
 initTabs("[data-erp-preview]", "[data-preview-tab]", "[data-preview-panel]");

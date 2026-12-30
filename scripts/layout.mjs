@@ -54,6 +54,7 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
   const navItems = [
     { id: "platform", label: "Platform", href: "/platform/" },
     { id: "modules", label: "Modules", href: "/modules/" },
+    { id: "why-us", label: "Why Us", href: "/#why-us" },
     { id: "solutions", label: "Solutions", href: "/solutions/" },
     { id: "implementation", label: "Implementation", href: "/implementation/" },
     { id: "pricing", label: "Pricing", href: "/pricing/" }
@@ -70,8 +71,9 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
             </button>
             <div class="nav-dropdown-menu" hidden data-dropdown-menu>
               <a href="${relUrl(route, "/modules/")}">All 29 Modules<span>Explore Categories A–E</span></a>
+              <a href="${relUrl(route, "/modules/attendance/")}">Live QR Attendance<span>Anti-proxy QR + GPS + Selfie</span></a>
+              <a href="${relUrl(route, "/modules/hostel/")}">Hostel &amp; Gate Security<span>360° tours &amp; curfew radar</span></a>
               <a href="${relUrl(route, "/modules/reporting-admission/")}">Reporting &amp; Admission<span>Guided intake &amp; verification</span></a>
-              <a href="${relUrl(route, "/modules/student-management/")}">Student Directory (360°)<span>Unified campus profiles</span></a>
               <a href="${relUrl(route, "/roadmap/")}">Product Roadmap<span>Planned &amp; AI capabilities</span></a>
             </div>
           </div>`;

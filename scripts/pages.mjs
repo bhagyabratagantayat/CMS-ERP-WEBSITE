@@ -221,12 +221,26 @@ export function renderHomePage() {
           </div>
         </div>
         <div class="hero-visual-card">
-          <img
-            src="${relUrl(route, "/images/campuslive-hero.jpg")}"
-            alt="CampusLive connected campus ERP ecosystem showing students, campus buildings, and unified academic and finance modules"
-            width="1600"
-            height="812"
-          />
+          <div class="hero-artwork-stage">
+            <img
+              src="${relUrl(route, "/images/campuslive-indian-hero.jpg")}"
+              alt="CampusLive Indian university campus ERP ecosystem showing students and floating glassmorphism dashboards"
+              width="1600"
+              height="900"
+            />
+            <div class="hero-overlay-top" aria-live="polite">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span class="hero-ticker-text" data-hero-ticker>Anti-Proxy QR + GPS Attendance</span>
+            </div>
+            <div class="hero-overlay-bottom">
+              <div class="hero-overlay-title">One Unified Campus OS</div>
+              <div class="hero-overlay-pills">
+                <span>15+ Modules</span>
+                <span>15+ Roles</span>
+                <span>Web · PWA · Android</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -252,33 +266,68 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 4. Product Introduction (The Problem) -->
-    <section class="section section-wash">
+    <!-- 3.5 CampusLive 50-Second Motion Graphics Overview Video -->
+    <section class="section" id="product-video">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Why Campuses Switch</span>
-          <h2>Paper registers and scattered sheets slow every office down</h2>
+          <span class="eyebrow">50-Second Product Walkthrough</span>
+          <h2>Watch how CampusLive unifies your entire campus</h2>
+          <p>See Anti-Proxy QR Attendance, 360° Hostel &amp; Gate Security, Exam Cell Automation, and Omnichannel Alerts in under a minute.</p>
+        </div>
+        <div class="video-showcase-card">
+          <video controls preload="metadata" playsinline poster="${relUrl(route, "/images/campuslive-hero.jpg")}">
+            <source src="${relUrl(route, "/videos/campuslive-promo.mp4")}" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why Us Section (CampusLive USP & Differentiators) -->
+    <section class="section section-wash" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Choose CampusLive</span>
+          <h2>Built for real Indian campuses — not generic templates</h2>
           <p>
-            When admission, student records, fee receipts, and compliance live in separate files, staff spend hours fixing avoidable mismatches.
+            CampusLive replaces 6+ disconnected tools with one synchronized operating system built for high-concurrency campus Wi-Fi, residential hostels, and multi-department governance.
           </p>
         </div>
         <div class="grid-3">
-          <article class="card">
-            <h3>Separate registers and spreadsheets</h3>
+          <article class="card card-interactive">
+            <h3>True All-in-One Operating System</h3>
             <p>
-              Admission desks, proctors, and department coordinators keep their own copies of student lists that drift out of sync within weeks.
+              Unifies Academics, Live Attendance, Hostels, Exam Cell, Library, Mess, Gate Security, and Fee Ledgers on one student record.
             </p>
           </article>
-          <article class="card">
-            <h3>Re-typed student data</h3>
+          <article class="card card-interactive">
+            <h3>Anti-Proxy QR + GPS Attendance</h3>
             <p>
-              Staff type the same name, roll number, and parent contact for reporting, ID card printing, and anti-ragging logs—introducing typos at each step.
+              Dynamic rotating QR codes, GPS geofencing, and live selfie verification mark 100+ students in seconds with zero proxy attendance.
             </p>
           </article>
-          <article class="card">
-            <h3>Late, mismatched reports</h3>
+          <article class="card card-interactive">
+            <h3>360° Hostel &amp; Curfew Automation</h3>
             <p>
-              Preparing branch-wise intake counts or pending fee lists for the principal or registrar means merging files by hand.
+              Room/bed inventory, roommate matching, parent-approved QR gate passes, curfew overstay radar, and Women's Safety silent panic.
+            </p>
+          </article>
+          <article class="card card-interactive">
+            <h3>SLA Helpdesk &amp; QR Assets</h3>
+            <p>
+              QR-tagged lab &amp; hostel assets, technician PIN repair logs, spare parts inventory, and automated multi-level SLA escalations.
+            </p>
+          </article>
+          <article class="card card-interactive">
+            <h3>Omnichannel Reach (Zero Missed Alerts)</h3>
+            <p>
+              Targeted notices with read receipts, SMS, WhatsApp, Email, Web/Android Push, Digital Signage TV, and 7:00 AM Morning Digests.
+            </p>
+          </article>
+          <article class="card card-interactive">
+            <h3>PWA, Android &amp; Multilingual</h3>
+            <p>
+              Installable PWA with offline fallback, Capacitor Android apps, Campus-NAT-aware speed, and English, Hindi, and Odia support.
             </p>
           </article>
         </div>
