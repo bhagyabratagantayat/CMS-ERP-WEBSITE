@@ -205,13 +205,13 @@ export function renderHomePage() {
     <section class="hero-navy">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">CampusLive by ${escapeHtml(site.company)}</span>
-          <h1>${escapeHtml(site.tagline)}</h1>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>CampusLive by ${escapeHtml(site.company)}</span>
+          <h1>One Intelligent Campus Operating <span class="hero-gradient-text">System — From</span> Reporting Day to Placement.</h1>
           <p class="hero-lead">
             An integrated college and university ERP uniting Digital Campus operations and CMS Finance on one verified student record.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us</a>
+            <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us &rarr;</a>
             <a class="btn btn-secondary" href="#ecosystem-showcase">Explore 29 Modules</a>
           </div>
           <div class="hero-meta">

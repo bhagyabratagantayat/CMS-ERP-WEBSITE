@@ -62,6 +62,20 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
   const desktopNavHtml = navItems
     .map((item) => {
       const current = activeNav === item.id ? ' aria-current="page"' : "";
+      if (item.id === "modules") {
+        return `<div class="nav-dropdown" data-nav-dropdown>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" data-dropdown-btn>
+              Modules
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown-menu" hidden data-dropdown-menu>
+              <a href="${relUrl(route, "/modules/")}">All 29 Modules<span>Explore Categories A–E</span></a>
+              <a href="${relUrl(route, "/modules/reporting-admission/")}">Reporting &amp; Admission<span>Guided intake &amp; verification</span></a>
+              <a href="${relUrl(route, "/modules/student-management/")}">Student Directory (360°)<span>Unified campus profiles</span></a>
+              <a href="${relUrl(route, "/roadmap/")}">Product Roadmap<span>Planned &amp; AI capabilities</span></a>
+            </div>
+          </div>`;
+      }
       return `<a href="${relUrl(route, item.href)}"${current}>${item.label}</a>`;
     })
     .join("\n          ");
@@ -135,7 +149,7 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
 
         <div class="header-actions">
           ${loginBtn}
-          <a class="btn btn-primary btn-sm" href="${relUrl(route, "/contact/")}">Contact Us</a>
+          <a class="btn btn-primary btn-sm" href="${relUrl(route, "/contact/")}">Contact Us &rarr;</a>
         </div>
 
         <button

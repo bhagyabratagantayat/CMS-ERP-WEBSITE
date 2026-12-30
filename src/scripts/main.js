@@ -264,7 +264,69 @@ function initForms() {
   });
 }
 
+function initNavDropdown() {
+  const wraps = document.querySelectorAll("[data-nav-dropdown]");
+  if (!wraps.length) return;
+
+  wraps.forEach((wrap) => {
+    const btn = wrap.querySelector("[data-dropdown-btn]");
+    const menu = wrap.querySelector("[data-dropdown-menu]");
+    if (!btn || !menu) return;
+
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.hidden = !open;
+    }
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    wrap.addEventListener("mouseenter", () => setOpen(true));
+    wrap.addEventListener("mouseleave", () => setOpen(false));
+
+    document.addEventListener("click", (e) => {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  });
+}
+
+function initScrollReveal() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const sections = document.querySelectorAll("main > section:not(:first-child)");
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.06, rootMargin: "0px 0px -32px 0px" }
+  );
+
+  sections.forEach((sec) => {
+    sec.classList.add("reveal-ready");
+    observer.observe(sec);
+  });
+}
+
 initMobileDrawer();
+initNavDropdown();
+initScrollReveal();
 initTabs("[data-journey]", "[data-journey-tab]", "[data-journey-panel]");
 initTabs("[data-roles]", "[data-role-tab]", "[data-role-panel]");
 initTabs("[data-erp-preview]", "[data-preview-tab]", "[data-preview-panel]");
