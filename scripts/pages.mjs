@@ -220,8 +220,13 @@ export function renderHomePage() {
             <span>Autonomous &amp; Multi-Campus</span>
           </div>
         </div>
-        <div>
-          ${renderSampleScreen("reporting")}
+        <div class="hero-visual-card">
+          <img
+            src="${relUrl(route, "/images/campuslive-hero.jpg")}"
+            alt="CampusLive connected campus ERP ecosystem showing students, campus buildings, and unified academic and finance modules"
+            width="1600"
+            height="812"
+          />
         </div>
       </div>
     </section>
