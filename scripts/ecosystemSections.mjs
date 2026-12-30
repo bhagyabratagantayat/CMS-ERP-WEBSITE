@@ -438,10 +438,10 @@ export function renderAiCampusIntelligenceSection(route) {
               <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">
                 <strong>OCR Pre-Check (Admission Desk):</strong> Comparing uploaded 12th marksheet against intake form.
               </p>
-              <div class="ai-card" style="background: rgba(255,255,255,0.08);">
+              <div class="ai-card" style="background: var(--sky-wash);">
                 <p style="font-size: 0.85rem;"><strong>Name Match:</strong> 99% Verified (Aarav Verma)</p>
                 <p style="font-size: 0.85rem;"><strong>Roll Number:</strong> Mismatch flagged for human review</p>
-                <p style="font-size: 0.78rem; color: #93c5fd;">Action required: Staff must Approve or Request Re-upload.</p>
+                <p style="font-size: 0.78rem; color: var(--brand-blue); font-weight: 600;">Action required: Staff must Approve or Request Re-upload.</p>
               </div>
             </div>
 
@@ -449,13 +449,13 @@ export function renderAiCampusIntelligenceSection(route) {
               <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">
                 <strong>Finance &amp; Attendance Summary (Principal Role):</strong> Semester IV overview.
               </p>
-              <div class="ai-card" style="background: rgba(255,255,255,0.08);">
+              <div class="ai-card" style="background: var(--sky-wash);">
                 <p style="font-size: 0.85rem;"><strong>Fee Dues:</strong> 38 students pending clearance before Exam Cell lock.</p>
                 <p style="font-size: 0.85rem;"><strong>Attendance Risk:</strong> 14 students below 75% threshold in CSE/ECE.</p>
               </div>
             </div>
 
-            <p style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.5rem;">
+            <p style="font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.5rem;">
               Note: Proposed architecture only. AI never bypasses institutional RBAC or auto-approves records.
             </p>
           </div>
@@ -505,8 +505,16 @@ export function renderTwoPortalShowcase(route) {
             </div>
             <h3>Digital Campus</h3>
             <p>
-              Powers student onboarding, 360° profiles, subject &amp; curriculum catalogs, HOD &amp; Director approval queues, Exam Cell coordination, certificate services, and Student Self-Service.
+              Powers student onboarding, 360° profiles, attendance, results, HOD &amp; Director approval queues, certificate services, and Student Self-Service.
             </p>
+            <img
+              src="${relUrl(route, "/screens/digital-campus-documents.png")}"
+              alt="Digital Campus Documents and Certificates Portal"
+              width="1440"
+              height="900"
+              class="screen-shot-img"
+              loading="lazy"
+            />
             <ul class="check-list">
               <li>Student Dashboard, Profile &amp; Address Management</li>
               <li>Subject &amp; Backlog Registration with HOD Review</li>

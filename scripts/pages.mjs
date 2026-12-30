@@ -220,25 +220,67 @@ export function renderHomePage() {
             <span>Autonomous &amp; Multi-Campus</span>
           </div>
         </div>
-        <div>
-          ${renderSampleScreen("reporting")}
+        <div class="hero-visual-card">
+          <div class="screen-topbar">
+            <span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>CampusLive — Digital Campus Portal</span>
+            <span class="badge badge-live">Live Portal</span>
+          </div>
+          <img
+            src="${relUrl(route, "/screens/digital-campus-dashboard.png")}"
+            alt="CampusLive Digital Campus Student Dashboard preview"
+            width="1440"
+            height="900"
+            class="screen-shot-img"
+            style="border: none; border-radius: 0;"
+          />
+          <div class="screen-caption">
+            <span>Verified Digital Campus interface</span>
+            <span>Test account preview</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. ERP Dashboard Visual (Tabbed Digital Campus & CMS Finance) -->
+    <!-- 3. ERP Dashboard Visual (Real Digital Campus Screens + CMS Finance Preview) -->
     <section class="section" id="dashboard-preview" data-erp-preview>
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Unified Platform Preview</span>
           <h2>One campus operating system across academics and finance</h2>
-          <p>Switch between Digital Campus operations and CMS Finance accounts visibility.</p>
+          <p>Explore live Digital Campus portal screens alongside CMS Finance reporting.</p>
         </div>
         <div class="filter-bar" role="tablist" aria-label="ERP dashboard views">
-          <button type="button" class="filter-btn" role="tab" aria-selected="true" tabindex="0" data-preview-tab>Digital Campus — Student Directory &amp; Intake</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>CMS Finance — Reports &amp; Receipts</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="true" tabindex="0" data-preview-tab>Digital Campus — Dashboard</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Attendance System</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Academic Results</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>Documents &amp; Certificates</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>CMS Finance — Reports</button>
         </div>
-        <div data-preview-panel>${renderSampleScreen("student-records")}</div>
+        <div data-preview-panel>
+          <div class="screen-frame">
+            <div class="screen-topbar"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Digital Campus — Student Dashboard</span><span class="badge badge-live">Live Portal</span></div>
+            <div class="screen-body"><img src="${relUrl(route, "/screens/digital-campus-dashboard.png")}" alt="Digital Campus Student Dashboard" width="1440" height="900" class="screen-shot-img" loading="lazy" /></div>
+          </div>
+        </div>
+        <div data-preview-panel hidden>
+          <div class="screen-frame">
+            <div class="screen-topbar"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Digital Campus — Attendance System</span><span class="badge badge-live">Live Portal</span></div>
+            <div class="screen-body"><img src="${relUrl(route, "/screens/digital-campus-attendance.png")}" alt="Digital Campus Attendance System" width="1440" height="900" class="screen-shot-img" loading="lazy" /></div>
+          </div>
+        </div>
+        <div data-preview-panel hidden>
+          <div class="screen-frame">
+            <div class="screen-topbar"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Digital Campus — Academic Results Ledger</span><span class="badge badge-live">Live Portal</span></div>
+            <div class="screen-body"><img src="${relUrl(route, "/screens/digital-campus-results.png")}" alt="Digital Campus Academic Results" width="1440" height="900" class="screen-shot-img" loading="lazy" /></div>
+          </div>
+        </div>
+        <div data-preview-panel hidden>
+          <div class="screen-frame">
+            <div class="screen-topbar"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Digital Campus — Documents &amp; Certificates</span><span class="badge badge-live">Live Portal</span></div>
+            <div class="screen-body"><img src="${relUrl(route, "/screens/digital-campus-documents.png")}" alt="Digital Campus Documents and Certificates" width="1440" height="900" class="screen-shot-img" loading="lazy" /></div>
+          </div>
+        </div>
         <div data-preview-panel hidden>${renderSampleScreen("reports")}</div>
       </div>
     </section>

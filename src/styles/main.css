@@ -1389,52 +1389,55 @@ p {
   font-size: 0.84rem;
 }
 
-/* Stage C Enterprise Deep Navy & Two-Portal Components */
+/* Stage C Light Enterprise UI (White + Light Blue-Gray + Electric Blue + Deep Navy Ink) */
 .hero-navy {
-  background: var(--navy);
-  color: var(--white);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  color: var(--ink);
   padding-block: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--border);
 }
 
 .hero-navy h1,
 .hero-navy h2,
 .hero-navy h3 {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .hero-navy p,
 .hero-navy .hero-lead {
-  color: #cbd5e1;
+  color: var(--ink-soft);
 }
 
 .hero-navy .eyebrow {
-  background: rgba(37, 99, 235, 0.22);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: #e0f2fe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
 }
 
 .hero-navy .hero-meta span {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--border);
 }
 
 .hero-navy .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.24);
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--border);
 }
 
 .hero-navy .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--sky-wash);
 }
 
 .hero-visual-card {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: var(--navy-soft);
+  border: 1px solid var(--border);
+  background: var(--white);
   box-shadow: var(--shadow-lg);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-visual-card img {
@@ -1443,20 +1446,43 @@ p {
   display: block;
 }
 
+.hero-grid > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.screen-frame,
+.screen-body,
+.table-scroll,
+.ai-card,
+.portal-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.screen-shot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
 .ai-section {
-  background: var(--navy);
-  color: var(--white);
+  background: #f8fafc;
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .ai-section h2,
 .ai-section h3,
 .ai-section h4,
 .ai-section strong {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .ai-section p {
-  color: #cbd5e1;
+  color: var(--ink-soft);
 }
 
 .ai-badge {
@@ -1474,12 +1500,13 @@ p {
 }
 
 .ai-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   display: grid;
   gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .ai-prompt-bar {
@@ -1493,9 +1520,9 @@ p {
   padding: 0.5rem 0.85rem;
   min-height: 44px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
+  border: 1px solid var(--border);
+  background: var(--sky-wash);
+  color: var(--ink);
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
@@ -1528,23 +1555,23 @@ p {
 }
 
 .site-footer {
-  background: var(--navy);
-  color: #cbd5e1;
-  border-top: 1px solid var(--navy-soft);
+  background: #f1f5f9;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--border);
 }
 
 .site-footer .brand-product,
 .site-footer h3 {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .site-footer .brand-company,
 .site-footer p,
 .site-footer a,
 .site-footer span {
-  color: #cbd5e1;
+  color: var(--ink-soft);
 }
 
 .site-footer a:hover {
-  color: var(--white);
+  color: var(--brand-blue);
 }
