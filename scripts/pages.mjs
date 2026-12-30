@@ -4,7 +4,6 @@ import { relUrl, escapeHtml } from "./layout.mjs";
 import { renderSampleScreen } from "./screens.mjs";
 import {
   renderCompleteModuleDirectory,
-  renderAiCampusIntelligenceSection,
   renderTwoPortalShowcase
 } from "./ecosystemSections.mjs";
 
@@ -285,10 +284,7 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 5. AI Campus Intelligence (Proposed Architecture / Roadmap) -->
-    ${renderAiCampusIntelligenceSection(route)}
-
-    <!-- 6. 29-Module Explorer -->
+    <!-- 5. 29-Module Explorer -->
     ${renderCompleteModuleDirectory(route, "ecosystem-showcase")}
 
     <!-- 7. Department-Wise Solutions (Role Switcher) -->
