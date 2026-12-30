@@ -200,46 +200,36 @@ export function renderHomePage() {
   ];
 
   return `
-    <!-- 2. Premium Deep Navy Hero -->
-    <section class="hero-navy">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>CampusLive by ${escapeHtml(site.company)}</span>
-          <h1>One Intelligent Campus Operating <span class="hero-gradient-text">System — From</span> Reporting Day to Placement.</h1>
-          <p class="hero-lead">
+    <!-- 2. Full-Bleed 100% Hero Image with Animated Text Overlay -->
+    <section class="hero-navy hero-fullbleed">
+      <img
+        class="hero-bg-img"
+        src="${relUrl(route, "/images/campuslive-indian-hero.jpg")}"
+        alt="CampusLive Indian university campus ERP ecosystem"
+        width="1600"
+        height="900"
+      />
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+      <div class="container hero-overlay-content">
+        <div class="hero-copy hero-animated-stack">
+          <span class="eyebrow hero-anim-1"><span class="eyebrow-dot" aria-hidden="true"></span>CampusLive by ${escapeHtml(site.company)}</span>
+          <h1 class="hero-anim-2">One Intelligent Campus Operating <span class="hero-gradient-text">System — From</span> Reporting Day to Placement.</h1>
+          <p class="hero-lead hero-anim-3">
             CampusLive by ${escapeHtml(site.company)} unifies Academics, Anti-Proxy QR Attendance, 360° Hostel &amp; Mess Management, Gate Security, Examinations, Library, and Parent Communication across Web, PWA, and Android.
           </p>
-          <div class="hero-actions">
+          <div class="hero-ticker-pill hero-anim-3" aria-live="polite">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="hero-ticker-text" data-hero-ticker>Anti-Proxy QR + GPS Attendance</span>
+          </div>
+          <div class="hero-actions hero-anim-4">
             <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us &rarr;</a>
             <a class="btn btn-secondary" href="#book-a-demo">Book a Demo</a>
             <a class="btn btn-secondary" href="#ecosystem-showcase">Explore 29 Modules</a>
           </div>
-          <div class="hero-meta">
+          <div class="hero-meta hero-anim-5">
             <span>Engineering &amp; Degree Colleges</span>
             <span>Universities</span>
             <span>Hostel &amp; PG Organizations</span>
-          </div>
-        </div>
-        <div class="hero-visual-card">
-          <div class="hero-artwork-stage">
-            <img
-              src="${relUrl(route, "/images/campuslive-indian-hero.jpg")}"
-              alt="CampusLive Indian university campus ERP ecosystem showing students and floating glassmorphism dashboards"
-              width="1600"
-              height="900"
-            />
-            <div class="hero-overlay-top" aria-live="polite">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span class="hero-ticker-text" data-hero-ticker>Anti-Proxy QR + GPS Attendance</span>
-            </div>
-            <div class="hero-overlay-bottom">
-              <div class="hero-overlay-title">One Unified Campus OS</div>
-              <div class="hero-overlay-pills">
-                <span>15+ Modules</span>
-                <span>15+ Roles</span>
-                <span>Web · PWA · Android</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
