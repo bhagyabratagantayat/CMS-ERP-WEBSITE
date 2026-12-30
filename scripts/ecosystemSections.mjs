@@ -52,7 +52,7 @@ export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosy
               </div>
               <h4>${escapeHtml(m.name)}</h4>
               <p>${escapeHtml(m.description)}</p>
-              <a class="link-arrow" href="${relUrl(route, "/demo/")}">Request a demo</a>
+              <a class="link-arrow" href="${relUrl(route, "/contact/")}">Contact us</a>
             </article>
           `
             )
@@ -83,9 +83,8 @@ export function renderCompleteModuleDirectory(route, sectionId = "complete-ecosy
         </div>
 
         <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
-          <a class="btn btn-primary" href="${relUrl(route, "/demo/")}">Request a Demo</a>
+          <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Schedule a Walkthrough</a>
           <a class="btn btn-secondary" href="${relUrl(route, "/modules/")}">Explore All Modules</a>
-          <a class="btn btn-secondary" href="${relUrl(route, "/contact/")}">Talk to Our Team</a>
         </div>
       </div>
     </section>
@@ -370,9 +369,170 @@ export function renderHomeExpansionSections(route) {
             <p style="margin-top: 0.35rem;">Schedule a personalized walkthrough with Ayush Technologies or ask our team about module configuration.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a class="btn btn-primary" href="${relUrl(route, "/demo/")}">Request a Personalized Demo</a>
-            <a class="btn btn-secondary" href="${relUrl(route, "/contact/")}">Contact Ayush Technologies</a>
+            <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Ayush Technologies</a>
           </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function renderAiCampusIntelligenceSection(route) {
+  const capabilities = [
+    ["1. AI Campus Assistant", "Role-aware Q&A for staff and students using only authorized records."],
+    ["2. Natural Language ERP Search", "Query the 360° directory in plain English without complex filters."],
+    ["3. AI Report Generation", "Draft filtered Excel/PDF executive summaries from natural-language prompts."],
+    ["4. AI Document Verification", "OCR pre-checks on marksheets & TC, flagging mismatches for staff approval."],
+    ["5. Academic Performance Intelligence", "Early-warning indicators for internal marks & backlog risk."],
+    ["6. Attendance Intelligence", "Detect shortage trends by branch/subject and draft coordinator alerts."],
+    ["7. Fee Collection Intelligence", "Forecast pending dues and prioritize Accounts follow-up queues."],
+    ["8. Automated Notification Assistance", "Draft targeted circulars and fee reminders for staff sign-off."],
+    ["9. Approval Workflow Assistance", "Summarize pending HOD, Accounts, and Director queues with anomaly flags."],
+    ["10. Smart Student Search", "Fuzzy matching across roll numbers, names, and guardian contacts."],
+    ["11. AI Analytics Dashboard", "Executive natural-language insights layered over verified KPIs."],
+    ["12. Intelligent Admin Automation", "Assisted batch data cleanup and duplicate record detection."]
+  ];
+
+  return `
+    <section class="section ai-section" id="ai-intelligence" data-ai-tabs>
+      <div class="container">
+        <div class="section-head">
+          <span class="ai-badge">Proposed Architecture / Roadmap</span>
+          <h2 style="margin-top: 0.6rem;">AI Campus Intelligence</h2>
+          <p>
+            Planned AI capabilities designed to assist principals, registrars, accounts teams, and students—strictly bounded by role-based permissions and human approval workflows.
+          </p>
+        </div>
+
+        <div class="hero-grid" style="align-items: start; gap: 2rem;">
+          <div class="ai-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+              <strong>Interactive AI Assistant Concept</strong>
+              <span class="ai-badge">Proposed / Sample Data</span>
+            </div>
+
+            <div class="ai-prompt-bar" role="tablist" aria-label="Sample AI prompts">
+              <button type="button" class="ai-prompt-btn" role="tab" aria-selected="true" tabindex="0" data-ai-tab>Natural Language Search</button>
+              <button type="button" class="ai-prompt-btn" role="tab" aria-selected="false" tabindex="-1" data-ai-tab>Document Verification</button>
+              <button type="button" class="ai-prompt-btn" role="tab" aria-selected="false" tabindex="-1" data-ai-tab>Fee &amp; Attendance Insight</button>
+            </div>
+
+            <div data-ai-panel>
+              <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+                <strong>Prompt (Registrar Role):</strong> "Show B.Tech CSE 2026 students with pending anti-ragging declarations."
+              </p>
+              <div class="table-scroll">
+                <table class="sample-table" style="background: #ffffff; color: #0a1628;">
+                  <thead>
+                    <tr><th>Roll No.</th><th>Student</th><th>Branch</th><th>Status</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>26CSE019</td><td>Riya Sharma</td><td>B.Tech CSE</td><td><span class="badge badge-planned">Pending</span></td></tr>
+                    <tr><td>26CSE044</td><td>Vikram Das</td><td>B.Tech CSE</td><td><span class="badge badge-planned">Pending</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div data-ai-panel hidden>
+              <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+                <strong>OCR Pre-Check (Admission Desk):</strong> Comparing uploaded 12th marksheet against intake form.
+              </p>
+              <div class="ai-card" style="background: rgba(255,255,255,0.08);">
+                <p style="font-size: 0.85rem;"><strong>Name Match:</strong> 99% Verified (Aarav Verma)</p>
+                <p style="font-size: 0.85rem;"><strong>Roll Number:</strong> Mismatch flagged for human review</p>
+                <p style="font-size: 0.78rem; color: #93c5fd;">Action required: Staff must Approve or Request Re-upload.</p>
+              </div>
+            </div>
+
+            <div data-ai-panel hidden>
+              <p style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+                <strong>Finance &amp; Attendance Summary (Principal Role):</strong> Semester IV overview.
+              </p>
+              <div class="ai-card" style="background: rgba(255,255,255,0.08);">
+                <p style="font-size: 0.85rem;"><strong>Fee Dues:</strong> 38 students pending clearance before Exam Cell lock.</p>
+                <p style="font-size: 0.85rem;"><strong>Attendance Risk:</strong> 14 students below 75% threshold in CSE/ECE.</p>
+              </div>
+            </div>
+
+            <p style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.5rem;">
+              Note: Proposed architecture only. AI never bypasses institutional RBAC or auto-approves records.
+            </p>
+          </div>
+
+          <div class="grid-2" style="gap: 0.85rem;">
+            ${capabilities
+              .map(
+                ([title, desc]) => `
+              <div class="ai-card">
+                <strong style="font-size: 0.92rem;">${escapeHtml(title)}</strong>
+                <p style="font-size: 0.82rem;">${escapeHtml(desc)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; justify-content: space-between;">
+          <p style="font-size: 0.88rem;">
+            RBAC-enforced queries · Human-in-the-loop approvals · Immutable audit logs
+          </p>
+          <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Discuss AI Roadmap with Us</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function renderTwoPortalShowcase(route) {
+  return `
+    <section class="section section-wash" id="portals">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">One Integrated Ecosystem · Two Connected Portals</span>
+          <h2>Digital Campus &amp; CMS Finance working on one student record</h2>
+          <p>
+            CampusLive unites academic operations and institutional finance into one connected platform—so admissions, registrar workflows, fee clearance, and student self-service stay synchronized.
+          </p>
+        </div>
+
+        <div class="grid-2" style="gap: 1.5rem;">
+          <article class="portal-card">
+            <div class="card-top">
+              <span class="badge badge-rollout">Portal 1</span>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Academic &amp; Student Operations</span>
+            </div>
+            <h3>Digital Campus</h3>
+            <p>
+              Powers student onboarding, 360° profiles, subject &amp; curriculum catalogs, HOD &amp; Director approval queues, Exam Cell coordination, certificate services, and Student Self-Service.
+            </p>
+            <ul class="check-list">
+              <li>Student Dashboard, Profile &amp; Address Management</li>
+              <li>Subject &amp; Backlog Registration with HOD Review</li>
+              <li>Document Verification, ID Cards &amp; Certificate Services</li>
+              <li>College Exam Cell, Library &amp; Scholarship Tracking</li>
+            </ul>
+            <a class="link-arrow" href="${relUrl(route, "/modules/")}">Explore Digital Campus modules</a>
+          </article>
+
+          <article class="portal-card">
+            <div class="card-top">
+              <span class="badge badge-config">Portal 2</span>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);">Institutional Finance &amp; Accounts</span>
+            </div>
+            <h3>CMS Finance</h3>
+            <p>
+              Gives finance heads and accounts counters complete visibility over fee structures, numbered receipts, online student payments, fee clearance, and defaulter tracking.
+            </p>
+            <ul class="check-list">
+              <li>Accounts Dashboard with collection summaries</li>
+              <li>Searchable Fee Receipts Register &amp; history</li>
+              <li>Automated Accounts Fee Clearance for registrations</li>
+              <li>Filterable Reports &amp; Defaulters by batch or branch</li>
+            </ul>
+            <a class="link-arrow" href="${relUrl(route, "/contact/")}">Schedule a Finance walkthrough</a>
+          </article>
         </div>
       </div>
     </section>

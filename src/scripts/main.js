@@ -203,11 +203,11 @@ function initForms() {
       if (!site.formEndpoint) {
         const fallbacks = [];
         if (site.email) fallbacks.push(`email us at ${site.email}`);
-        if (site.whatsapp) fallbacks.push(`message us on WhatsApp (${site.whatsapp})`);
+        if (site.phone) fallbacks.push(`call us on ${site.phone}`);
         const tail = fallbacks.length ? ` Please ${fallbacks.join(" or ")}.` : "";
         if (statusBox) {
           statusBox.className = "alert alert-warning";
-          statusBox.textContent = `Online requests are not set up yet.${tail}`;
+          statusBox.textContent = `Direct form submission is being connected.${tail}`;
           statusBox.hidden = false;
         }
         return;
@@ -267,6 +267,8 @@ function initForms() {
 initMobileDrawer();
 initTabs("[data-journey]", "[data-journey-tab]", "[data-journey-panel]");
 initTabs("[data-roles]", "[data-role-tab]", "[data-role-panel]");
+initTabs("[data-erp-preview]", "[data-preview-tab]", "[data-preview-panel]");
+initTabs("[data-ai-tabs]", "[data-ai-tab]", "[data-ai-panel]");
 initModuleFilter();
 initEcosystemFilter();
 initForms();

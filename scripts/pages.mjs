@@ -2,7 +2,11 @@ import { site } from "../src/data/site.js";
 import { moduleGroups, modules, journeyStages, roles } from "../src/data/modules.js";
 import { relUrl, escapeHtml } from "./layout.mjs";
 import { renderSampleScreen } from "./screens.mjs";
-import { renderHomeExpansionSections, renderCompleteModuleDirectory } from "./ecosystemSections.mjs";
+import {
+  renderCompleteModuleDirectory,
+  renderAiCampusIntelligenceSection,
+  renderTwoPortalShowcase
+} from "./ecosystemSections.mjs";
 
 function statusBadge(status) {
   if (status === "live") return '<span class="badge badge-live">Live</span>';
@@ -10,7 +14,7 @@ function statusBadge(status) {
   return '<span class="badge badge-planned">Roadmap</span>';
 }
 
-function ctaBanner(route, heading = "See how one student record works for your campus") {
+function ctaBanner(route, heading = "See how CampusLive works for your institution") {
   return `
     <section class="section">
       <div class="container">
@@ -18,11 +22,11 @@ function ctaBanner(route, heading = "See how one student record works for your c
           <div class="prose-measure">
             <h2>${escapeHtml(heading)}</h2>
             <p style="margin-top: 0.5rem;">
-              Walk through the reporting, student records, ID card, and reporting workflows with ${escapeHtml(site.company)}.
+              Connect with ${escapeHtml(site.company)} to walk through Digital Campus, CMS Finance, and our 29-module architecture.
             </p>
           </div>
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a class="btn btn-primary" href="${relUrl(route, "/demo/")}">Request a demo</a>
+            <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us</a>
             <a class="btn btn-secondary" href="${relUrl(route, "/modules/")}">Explore modules</a>
           </div>
         </div>
@@ -197,24 +201,23 @@ export function renderHomePage() {
   ];
 
   return `
-    <!-- 2. Hero -->
-    <section class="hero">
+    <!-- 2. Premium Deep Navy Hero -->
+    <section class="hero-navy">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">College &amp; University ERP Software</span>
+          <span class="eyebrow">CampusLive by ${escapeHtml(site.company)}</span>
           <h1>${escapeHtml(site.tagline)}</h1>
           <p class="hero-lead">
-            Built by ${escapeHtml(site.company)} for principals, registrars, and campus administrators.
-            Keep reporting intake, student records, documents, ID cards, and institutional reports in one place.
+            An integrated college and university ERP uniting Digital Campus operations and CMS Finance on one verified student record.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${relUrl(route, "/demo/")}">Request a demo</a>
-            <a class="btn btn-secondary" href="${relUrl(route, "/modules/")}">See the modules</a>
+            <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us</a>
+            <a class="btn btn-secondary" href="#ecosystem-showcase">Explore 29 Modules</a>
           </div>
           <div class="hero-meta">
-            <span>Single student directory</span>
-            <span>Role-based access</span>
-            <span>Excel &amp; batch PDF exports</span>
+            <span>Engineering Colleges</span>
+            <span>Universities</span>
+            <span>Autonomous &amp; Multi-Campus</span>
           </div>
         </div>
         <div>
@@ -223,34 +226,31 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 3. Student Journey Line (Signature Element) -->
-    <section class="section" id="journey">
+    <!-- 3. ERP Dashboard Visual (Tabbed Digital Campus & CMS Finance) -->
+    <section class="section" id="dashboard-preview" data-erp-preview>
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">The Student Journey</span>
-          <h2>One connected record from reporting day to placement</h2>
-          <p>
-            Select any stage to see which modules run it today and which stages are on our roadmap.
-          </p>
+          <span class="eyebrow">Unified Platform Preview</span>
+          <h2>One campus operating system across academics and finance</h2>
+          <p>Switch between Digital Campus operations and CMS Finance accounts visibility.</p>
         </div>
-
-        <div class="journey-shell" data-journey>
-          <div class="journey-track" role="tablist" aria-label="Student journey stages">
-            ${journeyTabsHtml}
-          </div>
-          ${journeyPanelsHtml}
+        <div class="filter-bar" role="tablist" aria-label="ERP dashboard views">
+          <button type="button" class="filter-btn" role="tab" aria-selected="true" tabindex="0" data-preview-tab>Digital Campus — Student Directory &amp; Intake</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-preview-tab>CMS Finance — Reports &amp; Receipts</button>
         </div>
+        <div data-preview-panel>${renderSampleScreen("student-records")}</div>
+        <div data-preview-panel hidden>${renderSampleScreen("reports")}</div>
       </div>
     </section>
 
-    <!-- 4. The Problem -->
+    <!-- 4. Product Introduction (The Problem) -->
     <section class="section section-wash">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Why Campuses Switch</span>
           <h2>Paper registers and scattered sheets slow every office down</h2>
           <p>
-            When admission, student records, and compliance live in separate files, staff spend hours fixing avoidable mismatches.
+            When admission, student records, fee receipts, and compliance live in separate files, staff spend hours fixing avoidable mismatches.
           </p>
         </div>
         <div class="grid-3">
@@ -269,37 +269,27 @@ export function renderHomePage() {
           <article class="card">
             <h3>Late, mismatched reports</h3>
             <p>
-              Preparing branch-wise intake counts or pending document lists for the principal or registrar means merging files by hand.
+              Preparing branch-wise intake counts or pending fee lists for the principal or registrar means merging files by hand.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Module Groups with Outcomes -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Modular Architecture</span>
-          <h2>Organized around campus work, not software menus</h2>
-          <p>
-            Adopt the modules in rollout today and expand on the same student record as new modules ship.
-          </p>
-        </div>
-        <div class="grid-3">
-          ${groupCardsHtml}
-        </div>
-      </div>
-    </section>
+    <!-- 5. AI Campus Intelligence (Proposed Architecture / Roadmap) -->
+    ${renderAiCampusIntelligenceSection(route)}
 
-    <!-- 6. Role Switcher -->
-    <section class="section section-wash">
+    <!-- 6. 29-Module Explorer -->
+    ${renderCompleteModuleDirectory(route, "ecosystem-showcase")}
+
+    <!-- 7. Department-Wise Solutions (Role Switcher) -->
+    <section class="section">
       <div class="container" data-roles>
         <div class="section-head">
           <span class="eyebrow">Built for Every Desk</span>
           <h2>Each role sees the tools and records they need</h2>
           <p>
-            Switch roles to see how ${escapeHtml(site.productName)} supports leadership, administration, and campus teams.
+            Switch roles to see how ${escapeHtml(site.productName)} supports leadership, administration, accounts, and campus teams.
           </p>
         </div>
         <div class="role-tabs" role="tablist" aria-label="Campus roles">
@@ -309,62 +299,60 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 7. Step-by-Step Workflow -->
-    <section class="section">
+    <!-- 8. Student Lifecycle Management (Signature Student Journey Line) -->
+    <section class="section section-wash" id="journey">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">How It Works</span>
-          <h2>From reporting desk to printed ID card in four clear steps</h2>
+          <span class="eyebrow">Student Lifecycle Management</span>
+          <h2>One connected record from reporting day to placement</h2>
           <p>
-            Every step updates the same record, so no staff member types student details twice.
+            Select any stage to see which modules run it today and which stages are on our roadmap.
           </p>
         </div>
-        <div class="workflow-steps">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h3>Student reports</h3>
-            <p>Guided multi-step intake collects academic, personal, and guardian details with validation.</p>
+
+        <div class="journey-shell" data-journey>
+          <div class="journey-track" role="tablist" aria-label="Student journey stages">
+            ${journeyTabsHtml}
           </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h3>Documents checked</h3>
-            <p>Certificates and photos are uploaded, reviewed by admission staff, and flagged if incomplete.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3>Record created</h3>
-            <p>Approval creates the verified student profile along with anti-ragging acknowledgement tracking.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">4</span>
-            <h3>ID card generated</h3>
-            <p>The admin desk generates print-ready batch ID card PDFs directly from verified records.</p>
-          </div>
+          ${journeyPanelsHtml}
         </div>
       </div>
     </section>
 
-    <!-- 8. Reports Sample Screen -->
+    <!-- 9. ERP Demonstrations (Two Connected Portals) -->
+    ${renderTwoPortalShowcase(route)}
+
+    <!-- 10. Security & Access Control -->
+    <section class="section" id="security-overview">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Enterprise Governance</span>
+          <h2>Role-based access control &amp; institutional data ownership</h2>
+          <p>Designed so every department only accesses authorized records, with full accountability.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Role-Scoped RBAC</h3>
+            <p>Principals, registrars, HODs, accounts, and students see only permissions assigned to their role.</p>
+          </article>
+          <article class="card">
+            <h3>Data Ownership</h3>
+            <p>Your institution owns 100% of student records, documents, and financial registers with clean Excel exports.</p>
+          </article>
+          <article class="card">
+            <h3>Controlled Approvals</h3>
+            <p>Profile edits, fee clearances, and certificates follow review queues rather than unmonitored overwrites.</p>
+          </article>
+          <article class="card">
+            <h3>AI Permission Boundary</h3>
+            <p>Proposed AI features never bypass institutional RBAC or auto-approve records without human sign-off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Implementation Process -->
     <section class="section section-wash">
-      <div class="container hero-grid">
-        <div class="section-head" style="margin-bottom: 0;">
-          <span class="eyebrow">Executive Insight</span>
-          <h2>Clear totals for principals and registrars without spreadsheet merges</h2>
-          <p>
-            Filter by academic year, branch, or verification status, review live counts, and export clean Excel files with role-based access.
-          </p>
-          <div style="margin-top: 0.75rem;">
-            <a class="btn btn-secondary" href="${relUrl(route, "/modules/reports/")}">Explore Reports module</a>
-          </div>
-        </div>
-        <div>
-          ${renderSampleScreen("reports")}
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Implementation Steps -->
-    <section class="section">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Structured Onboarding</span>
@@ -388,8 +376,64 @@ export function renderHomePage() {
       </div>
     </section>
 
-    <!-- 10. Six FAQs -->
+    <!-- 12. Pricing -->
+    <section class="section" id="pricing-overview">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Institutional Pricing</span>
+          <h2>Tailored quotes shaped by your campus size and rollout scope</h2>
+          <p>No hidden per-export fees. Contact Ayush Technologies for an institutional proposal.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-rollout">Starting Tier</span>
+            <h3>Core Rollout</h3>
+            <p>Ideal for colleges starting with Reporting &amp; Admission, 360° Student Directory, Documents, ID Cards, and Anti-Ragging.</p>
+            <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
+          </article>
+          <article class="card pricing-featured">
+            <span class="badge badge-config">Most Comprehensive</span>
+            <h3>Full Campus Suite</h3>
+            <p>Connects Digital Campus operations, HOD/Director workflows, Exam Cell, Student Self-Service, and CMS Finance.</p>
+            <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
+          </article>
+          <article class="card">
+            <span class="badge badge-planned">Enterprise</span>
+            <h3>Multi-Campus Group</h3>
+            <p>Centralized governance, shared master controls, and unit-level reporting across multiple colleges or schools.</p>
+            <a class="link-arrow" href="${relUrl(route, "/contact/")}">Request quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Institutional Readiness & Pilot Standards -->
     <section class="section section-wash">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Institutional Trust</span>
+          <h2>Built for real Indian college and university workflows</h2>
+          <p>Verified institutional testimonials will be published here as partner colleges complete formal sign-off.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Pilot-First Rollout</h3>
+            <p>Every deployment begins with a branch-level data audit and live pilot before campus-wide launch.</p>
+          </article>
+          <article class="card">
+            <h3>Zero Fake Metrics</h3>
+            <p>We clearly distinguish active rollout modules, configurable workflows, and proposed roadmap items.</p>
+          </article>
+          <article class="card">
+            <h3>Direct Engineering Support</h3>
+            <p>Backed directly by Ayush Technologies in Bhubaneswar for onboarding, training, and session updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. FAQ -->
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Common Questions</span>
@@ -413,10 +457,8 @@ export function renderHomePage() {
       </div>
     </section>
 
-    ${renderHomeExpansionSections(route)}
-
-    <!-- 11. Final CTA -->
-    ${ctaBanner(route)}
+    <!-- 15. Walkthrough / Contact Booking CTA -->
+    ${ctaBanner(route, "Ready to see CampusLive for your institution?")}
   `;
 }
 
@@ -532,7 +574,7 @@ export function renderModulesIndexPage() {
       const isPlanned = m.status === "planned";
       const target = isPlanned ? relUrl(route, "/roadmap/") : relUrl(route, `/modules/${m.slug}/`);
       return `
-      <article class="card card-interactive" data-module-card data-group-id="${m.groupId}" id="${m.groupId}">
+      <article class="card card-interactive" data-module-card data-group-id="${m.groupId}" id="mod-${m.slug}">
         <div class="card-top">
           <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase;">${escapeHtml(m.group)}</span>
           ${statusBadge(m.status)}
@@ -1024,7 +1066,12 @@ export function renderContactPage() {
   if (site.address) details.push(`<p><strong>Address:</strong> ${escapeHtml(site.address)}</p>`);
 
   const detailsCard = details.length
-    ? `<div class="card"><h2>Direct contact</h2>${details.join("")}</div>`
+    ? `<div class="card" style="display: grid; gap: 0.75rem;">
+        <h2>Direct contact</h2>
+        <p>${escapeHtml(site.company)} — ${escapeHtml(site.productName)}</p>
+        ${details.join("")}
+        <p style="font-size: 0.88rem; color: var(--ink-soft);">Reach us directly by email or phone, or submit the institutional walkthrough form.</p>
+      </div>`
     : `<div class="card"><h2>${escapeHtml(site.company)}</h2><p>Direct phone and email details will be published here once finalized. Use the inquiry form to reach our team.</p></div>`;
 
   return `
@@ -1032,7 +1079,7 @@ export function renderContactPage() {
       <div class="container">
         <h1>Contact us</h1>
         <p class="hero-lead" style="margin-top: 0.65rem;">
-          Reach ${escapeHtml(site.company)} for product questions or institutional walkthroughs.
+          Reach ${escapeHtml(site.company)} for ${escapeHtml(site.productName)} walkthroughs, institutional pricing, or onboarding questions.
         </p>
       </div>
     </section>
@@ -1047,37 +1094,61 @@ export function renderContactPage() {
           </div>
           <div class="field">
             <label for="c-name">Your name *</label>
-            <input id="c-name" name="name" type="text" required />
+            <input id="c-name" name="name" type="text" required autocomplete="name" />
             <span class="field-error" data-error-for="name"></span>
           </div>
           <div class="field">
-            <label for="c-inst">Institution *</label>
-            <input id="c-inst" name="institution" type="text" required />
+            <label for="c-inst">Institution name *</label>
+            <input id="c-inst" name="institution" type="text" required autocomplete="organization" />
             <span class="field-error" data-error-for="institution"></span>
           </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="c-role">Your role</label>
+              <select id="c-role" name="role">
+                <option value="">Select role</option>
+                <option>Principal / Director</option>
+                <option>Registrar</option>
+                <option>Administrator / Office Head</option>
+                <option>Finance / Accounts</option>
+                <option>IT Head</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-count">Student count</label>
+              <select id="c-count" name="studentCount">
+                <option value="">Select range</option>
+                <option>Under 500</option>
+                <option>500 – 1,500</option>
+                <option>1,500 – 5,000</option>
+                <option>5,000+</option>
+              </select>
+            </div>
+          </div>
           <div class="field">
-            <label for="c-email">Email *</label>
-            <input id="c-email" name="email" type="email" required />
+            <label for="c-email">Work email *</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email" />
             <span class="field-error" data-error-for="email"></span>
           </div>
           <div class="field">
-            <label for="c-phone">Phone *</label>
-            <input id="c-phone" name="phone" type="tel" required />
+            <label for="c-phone">Phone number *</label>
+            <input id="c-phone" name="phone" type="tel" required autocomplete="tel" />
             <span class="field-error" data-error-for="phone"></span>
           </div>
           <div class="field">
-            <label for="c-msg">Message</label>
-            <textarea id="c-msg" name="message"></textarea>
+            <label for="c-msg">Message or modules of interest</label>
+            <textarea id="c-msg" name="message" placeholder="Tell us about your campus, upcoming intake, or walkthrough needs."></textarea>
           </div>
           <div class="field">
             <label class="check-option" style="background: var(--white);">
               <input type="checkbox" name="consent" required />
-              <span>I agree to be contacted by ${escapeHtml(site.company)}. *</span>
+              <span>I agree to be contacted by ${escapeHtml(site.company)} regarding ${escapeHtml(site.productName)}. *</span>
             </label>
             <span class="field-error" data-error-for="consent"></span>
           </div>
           <div data-form-status hidden aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary">Send message</button>
+          <button type="submit" class="btn btn-primary">Send inquiry</button>
         </form>
       </div>
     </section>

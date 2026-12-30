@@ -40,10 +40,10 @@ export const ecosystemCategories = [
         statusNote: "Core directory (in rollout)"
       },
       {
-        name: "BEC Subject Catalog",
+        name: "Subject & Curriculum Catalog",
         department: "Academic Cell / HODs",
         description: "Structured catalog of subjects, branch mappings, semester codes, and credit definitions used across registration and exams.",
-        statusNote: "Configurable per institution"
+        statusNote: "Configurable"
       },
       {
         name: "Library Fines",

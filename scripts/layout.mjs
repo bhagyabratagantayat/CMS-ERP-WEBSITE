@@ -91,7 +91,6 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
     : `<div class="footer-col">
         <h3>Connect</h3>
         <ul class="footer-links">
-          <li><a href="${relUrl(route, "/demo/")}">Request a demo</a></li>
           <li><a href="${relUrl(route, "/contact/")}">Contact us</a></li>
         </ul>
       </div>`;
@@ -136,7 +135,7 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
 
         <div class="header-actions">
           ${loginBtn}
-          <a class="btn btn-primary btn-sm" href="${relUrl(route, "/demo/")}">Request a demo</a>
+          <a class="btn btn-primary btn-sm" href="${relUrl(route, "/contact/")}">Contact Us</a>
         </div>
 
         <button
@@ -186,7 +185,7 @@ export function renderLayout({ route, title, description, activeNav = "", bodyHt
         </nav>
         <div style="margin-top: auto; display: grid; gap: 0.65rem;">
           ${loginBtn}
-          <a class="btn btn-primary" href="${relUrl(route, "/demo/")}">Request a demo</a>
+          <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us</a>
         </div>
       </div>
     </div>
