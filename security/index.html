@@ -126,20 +126,20 @@
     <section class="section">
       <div class="container grid-2">
         <article class="card">
-          <h2>Role-based access</h2>
-          <p>Staff accounts are scoped to their responsibilities so admission desks, coordinators, and leadership only view authorized records.</p>
+          <h2>Multi-layered RBAC &amp; Page Firewall</h2>
+          <p>Server-side page security firewall and scoped access (Global, Department, or Hostel) with time-bound special access grants for Exam Cell or Warden duties.</p>
         </article>
         <article class="card">
           <h2>Institution data ownership</h2>
-          <p>Your college retains full ownership of student records, uploaded documents, and exported registers.</p>
+          <p>Runs on Node.js + MySQL/MariaDB or synchronized PHP Cloud Gateway. Your institution retains 100% ownership of all records with 1-click Excel/PDF exports.</p>
         </article>
         <article class="card">
-          <h2>Controlled updates</h2>
-          <p>Profile edits and document acknowledgements follow review workflows rather than unmonitored spreadsheet overwrites.</p>
+          <h2>Campus-NAT concurrency &amp; caching</h2>
+          <p>Hybrid Redis/in-memory LRU cache and Campus-NAT-aware rate limiting keep attendance and portals fast on shared campus Wi-Fi, while blocking caching of passwords, OTPs, and payments.</p>
         </article>
         <article class="card">
-          <h2>Deployment &amp; compliance details</h2>
-          <p>Specific hosting, backup retention, and audit-log configurations are confirmed in writing during institutional onboarding.</p>
+          <h2>Audit trails &amp; privacy</h2>
+          <p>Admin mutations, exam actions, and Director digital signatures are logged to immutable audit trails. HTTP-only JWT cookies and bcryptjs protect every session.</p>
         </article>
       </div>
     </section>

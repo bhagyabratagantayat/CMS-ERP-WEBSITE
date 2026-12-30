@@ -175,28 +175,28 @@ export function renderHomePage() {
 
   const faqs = [
     [
-      "Can we import our existing student spreadsheets?",
-      "Yes. During setup, our team checks your current branch and batch spreadsheets, cleans formatting issues, and imports verified records into the student management system."
+      "Can CampusLive be used only for Hostel Management?",
+      "Yes. CampusLive includes a dedicated Hostel Management portal (Room/Bed inventory, Warden Command, Gate Security, Curfew Radar, Mess Planning, and SLA Helpdesk) that can run alongside or independently of academic modules."
     ],
     [
-      "How long does it take to start using the reporting and ID card modules?",
-      "Timeline depends on how many campuses, branches, and legacy files you have. We start with a short discovery and data check before scheduling your pilot."
+      "How does CampusLive prevent proxy attendance?",
+      "Faculty generate a live, rotating QR code in class. Students scan it within the classroom GPS geofence and capture a live selfie, validated atomically with 3-tier persistence."
     ],
     [
-      "Do staff members need technical training to run daily tasks?",
-      "No. Screens are organized around plain workflows—reviewing a form, verifying a document, or exporting a report—with role-based training included."
+      "Do parents get notified about hostel leaves and gate movements?",
+      "Yes. CampusLive includes a Parent Portal for approving leave and outpass requests, plus automated alerts for curfew overstays, parcels, and campus notices."
     ],
     [
-      "Can we start with admission and student records before adding other modules?",
-      "Yes. Every module connects to the same student record, so colleges can begin with reporting, student profiles, documents, and ID cards and adopt roadmap modules as they roll out."
+      "Is there a mobile app for students and staff?",
+      "Yes. CampusLive supports both an installable Progressive Web App (PWA) with offline fallback and Capacitor-based Android apps, with English, Hindi, and Odia language support."
     ],
     [
-      "Who owns our institution's student data?",
-      "Your institution owns its records. Authorized staff can export student directories and compliance registers to Excel at any time."
+      "Can we migrate our existing student and book data?",
+      "Yes. CampusLive supports bulk CSV and Excel imports for students, staff, library books, mess menus, and university exam results."
     ],
     [
-      "How is the software priced?",
-      "Pricing is quoted per institution based on student count, number of campuses, selected modules, data migration scope, and support needs."
+      "Does CampusLive support online fee payment gateways?",
+      "CampusLive includes fee structure management, student fee ledgers, waivers, payment recording, and numbered digital receipts. Online payment gateway checkout (e.g., Razorpay/UPI) is available as a custom integration."
     ]
   ];
 
@@ -208,16 +208,16 @@ export function renderHomePage() {
           <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>CampusLive by ${escapeHtml(site.company)}</span>
           <h1>One Intelligent Campus Operating <span class="hero-gradient-text">System — From</span> Reporting Day to Placement.</h1>
           <p class="hero-lead">
-            An integrated college and university ERP uniting Digital Campus operations and CMS Finance on one verified student record.
+            CampusLive by ${escapeHtml(site.company)} unifies Academics, Anti-Proxy QR Attendance, 360° Hostel &amp; Mess Management, Gate Security, Examinations, Library, and Parent Communication across Web, PWA, and Android.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="${relUrl(route, "/contact/")}">Contact Us &rarr;</a>
             <a class="btn btn-secondary" href="#ecosystem-showcase">Explore 29 Modules</a>
           </div>
           <div class="hero-meta">
-            <span>Engineering Colleges</span>
+            <span>Engineering &amp; Degree Colleges</span>
             <span>Universities</span>
-            <span>Autonomous &amp; Multi-Campus</span>
+            <span>Hostel &amp; PG Organizations</span>
           </div>
         </div>
         <div class="hero-visual-card">
@@ -341,20 +341,20 @@ export function renderHomePage() {
         </div>
         <div class="grid-4">
           <article class="card">
-            <h3>Role-Scoped RBAC</h3>
-            <p>Principals, registrars, HODs, accounts, and students see only permissions assigned to their role.</p>
+            <h3>15+ Role Scoped RBAC</h3>
+            <p>Server-side page security firewall and scoped access (All, Department, or Hostel) with time-bound special grants.</p>
+          </article>
+          <article class="card">
+            <h3>Campus-NAT Performance</h3>
+            <p>Hybrid Redis/in-memory LRU cache and Campus-NAT-aware rate limiting built for peak Wi-Fi attendance concurrency.</p>
+          </article>
+          <article class="card">
+            <h3>Immutable Audit Logs</h3>
+            <p>Admin mutations, exam actions, and document signatures are logged with timestamps and verified user IDs.</p>
           </article>
           <article class="card">
             <h3>Data Ownership</h3>
-            <p>Your institution owns 100% of student records, documents, and financial registers with clean Excel exports.</p>
-          </article>
-          <article class="card">
-            <h3>Controlled Approvals</h3>
-            <p>Profile edits, fee clearances, and certificates follow review queues rather than unmonitored overwrites.</p>
-          </article>
-          <article class="card">
-            <h3>AI Permission Boundary</h3>
-            <p>Proposed AI features never bypass institutional RBAC or auto-approve records without human sign-off.</p>
+            <p>Node.js/MySQL or PHP Cloud Gateway deployment options with 1-click Excel/PDF exports owned by your institution.</p>
           </article>
         </div>
       </div>
@@ -801,20 +801,20 @@ export function renderSecurityPage() {
     <section class="section">
       <div class="container grid-2">
         <article class="card">
-          <h2>Role-based access</h2>
-          <p>Staff accounts are scoped to their responsibilities so admission desks, coordinators, and leadership only view authorized records.</p>
+          <h2>Multi-layered RBAC &amp; Page Firewall</h2>
+          <p>Server-side page security firewall and scoped access (Global, Department, or Hostel) with time-bound special access grants for Exam Cell or Warden duties.</p>
         </article>
         <article class="card">
           <h2>Institution data ownership</h2>
-          <p>Your college retains full ownership of student records, uploaded documents, and exported registers.</p>
+          <p>Runs on Node.js + MySQL/MariaDB or synchronized PHP Cloud Gateway. Your institution retains 100% ownership of all records with 1-click Excel/PDF exports.</p>
         </article>
         <article class="card">
-          <h2>Controlled updates</h2>
-          <p>Profile edits and document acknowledgements follow review workflows rather than unmonitored spreadsheet overwrites.</p>
+          <h2>Campus-NAT concurrency &amp; caching</h2>
+          <p>Hybrid Redis/in-memory LRU cache and Campus-NAT-aware rate limiting keep attendance and portals fast on shared campus Wi-Fi, while blocking caching of passwords, OTPs, and payments.</p>
         </article>
         <article class="card">
-          <h2>Deployment &amp; compliance details</h2>
-          <p>Specific hosting, backup retention, and audit-log configurations are confirmed in writing during institutional onboarding.</p>
+          <h2>Audit trails &amp; privacy</h2>
+          <p>Admin mutations, exam actions, and Director digital signatures are logged to immutable audit trails. HTTP-only JWT cookies and bcryptjs protect every session.</p>
         </article>
       </div>
     </section>
@@ -893,10 +893,10 @@ export function renderAboutPage() {
           <div style="display: grid; gap: 0.75rem;">
             <h2>Why ${escapeHtml(site.productName)} exists</h2>
             <p class="prose-measure">
-              ${escapeHtml(site.company)} builds ${escapeHtml(site.productName)} so colleges and universities do not have to run admissions, student records, ID cards, and compliance on disconnected spreadsheets.
+              ${escapeHtml(site.company)} built ${escapeHtml(site.productName)} in a live engineering college environment to replace fragmented spreadsheets, paper gate registers, and proxy-prone roll calls with one synchronized Digital Campus Operating System.
             </p>
             <p class="prose-measure">
-              Our focus is straightforward: give principals, registrars, and campus teams one accurate student record from reporting day to placement.
+              Available across Web, installable PWA, and Capacitor Android apps with English, Hindi, and Odia support—connecting 15+ operational modules and 15+ institutional roles on one verified student record.
             </p>
           </div>
         </div>
@@ -910,12 +910,12 @@ export function renderAboutPage() {
 export function renderFaqPage() {
   const route = "/faq/";
   const items = [
-    ["How do we migrate existing student data?", "During onboarding, we inspect your existing Excel/CSV files, flag missing or duplicate fields, and import verified rosters into the student directory."],
-    ["What is the typical rollout timeline?", "Timeline depends on campus size and data readiness. We start with discovery and a pilot batch before opening campus-wide reporting."],
-    ["How are staff members trained?", "We conduct role-focused walkthroughs for admission officers, registrars, and coordinators so each desk learns only the screens they use."],
-    ["Can ID card templates be customized?", "Yes. Institutional ID card templates use your logo, fields, and photo layout to generate print-ready batch PDFs."],
-    ["What support is available after go-live?", "Ongoing support covers new academic intakes, branch updates, and report export assistance."],
-    ["Who owns the student data?", "Your institution owns all student records and documents. Data can be exported to Excel whenever needed."]
+    ["Can CampusLive be used only for Hostel Management?", "Yes. CampusLive includes a dedicated Hostel Management portal (Room/Bed inventory, Warden Command, Gate Security, Curfew Radar, Mess Planning, and SLA Helpdesk) that can run alongside or independently of academic modules."],
+    ["How does CampusLive prevent proxy attendance?", "Faculty generate a live, rotating QR code in class. Students scan it within the classroom GPS geofence and capture a live selfie, validated atomically with 3-tier persistence."],
+    ["Do parents get notified about hostel leaves and gate movements?", "Yes. CampusLive includes a Parent Portal for approving leave and outpass requests, plus automated alerts for curfew overstays, parcels, and campus notices."],
+    ["Is there a mobile app for students and staff?", "Yes. CampusLive supports both an installable Progressive Web App (PWA) with offline fallback and Capacitor-based Android apps, with English, Hindi, and Odia language support."],
+    ["Can we migrate our existing student and book data?", "Yes. CampusLive supports bulk CSV and Excel imports for students, staff, library books, mess menus, and university exam results."],
+    ["Does CampusLive support online fee payment gateways?", "CampusLive includes fee structure management, student fee ledgers, waivers, payment recording, and numbered digital receipts. Online payment gateway checkout (e.g., Razorpay/UPI) is available as a custom integration."]
   ];
   return `
     <section class="page-hero">

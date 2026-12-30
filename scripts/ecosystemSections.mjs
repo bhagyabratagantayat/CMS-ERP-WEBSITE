@@ -397,18 +397,18 @@ export function renderAiCampusIntelligenceSection(route) {
     <section class="section ai-section" id="ai-intelligence" data-ai-tabs>
       <div class="container">
         <div class="section-head">
-          <span class="ai-badge">Proposed Architecture / Roadmap</span>
-          <h2 style="margin-top: 0.6rem;">AI Campus Intelligence</h2>
+          <span class="ai-badge">Priya AI (Live) + Proposed AI Roadmap</span>
+          <h2 style="margin-top: 0.6rem;">Priya AI &amp; Campus Intelligence</h2>
           <p>
-            Planned AI capabilities designed to assist principals, registrars, accounts teams, and students—strictly bounded by role-based permissions and human approval workflows.
+            CampusLive includes the live <strong>Priya AI</strong> conversational assistant for instant student and campus guidance, alongside our proposed AI intelligence roadmap—strictly bounded by role-based permissions and human approvals.
           </p>
         </div>
 
         <div class="hero-grid" style="align-items: start; gap: 2rem;">
           <div class="ai-card">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-              <strong>Interactive AI Assistant Concept</strong>
-              <span class="ai-badge">Proposed / Sample Data</span>
+              <strong>Priya AI &amp; Assistant Concept</strong>
+              <span class="ai-badge">Live Assistant + Roadmap</span>
             </div>
 
             <div class="ai-prompt-bar" role="tablist" aria-label="Sample AI prompts">
@@ -505,13 +505,13 @@ export function renderTwoPortalShowcase(route) {
             </div>
             <h3>Digital Campus</h3>
             <p>
-              Powers student onboarding, 360° profiles, attendance, results, HOD &amp; Director approval queues, certificate services, and Student Self-Service.
+              Powers student onboarding, anti-proxy QR + GPS + selfie attendance, exam seating &amp; invigilation, 360° hostel &amp; curfew radar, SLA helpdesk, library, and omnichannel alerts.
             </p>
             <ul class="check-list">
-              <li>Student Dashboard, Profile &amp; Address Management</li>
-              <li>Subject &amp; Backlog Registration with HOD Review</li>
-              <li>Document Verification, ID Cards &amp; Certificate Services</li>
-              <li>College Exam Cell, Library &amp; Scholarship Tracking</li>
+              <li>Dynamic Rotating QR + GPS + Selfie Attendance &amp; &lt;75% Defaulter Radar</li>
+              <li>Automated Exam Seating, Invigilator Duty &amp; PDF Hall Tickets</li>
+              <li>360° Hostel Tours, Parent-Approved Gate Passes &amp; Parcel Desk</li>
+              <li>PWA, Capacitor Android Apps &amp; English / Hindi / Odia Support</li>
             </ul>
             <a class="link-arrow" href="${relUrl(route, "/modules/")}">Explore Digital Campus modules</a>
           </article>
@@ -523,13 +523,13 @@ export function renderTwoPortalShowcase(route) {
             </div>
             <h3>CMS Finance</h3>
             <p>
-              Gives finance heads and accounts counters complete visibility over fee structures, numbered receipts, online student payments, fee clearance, and defaulter tracking.
+              Gives finance heads and accounts counters complete visibility over category-wise fee structures, student fee ledgers, waivers, numbered digital receipts, and defaulter tracking.
             </p>
             <ul class="check-list">
-              <li>Accounts Dashboard with collection summaries</li>
-              <li>Searchable Fee Receipts Register &amp; history</li>
-              <li>Automated Accounts Fee Clearance for registrations</li>
-              <li>Filterable Reports &amp; Defaulters by batch or branch</li>
+              <li>Accounts Dashboard with collection &amp; ledger summaries</li>
+              <li>Searchable Fee Receipts Register &amp; waiver tracking</li>
+              <li>Accounts Fee Clearance linked to Exam &amp; Registration workflows</li>
+              <li>Custom online payment gateway (Razorpay/UPI) on institutional request</li>
             </ul>
             <a class="link-arrow" href="${relUrl(route, "/contact/")}">Schedule a Finance walkthrough</a>
           </article>
